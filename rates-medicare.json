@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "file": "rates-medicare.json",
+    "purpose": "Medicare hospice payment rates by fiscal year, date-effective. Tools select the row containing today's date so the October 1 rollover requires no code change.",
+    "source": "CMS-1851-F, FY2027 Hospice Wage Index and Rate Update final rule",
+    "citation": "91 FR 49118, Federal Register document 2026-15686, Tables 1 and 2",
+    "published": "2026-08-03",
+    "pulled": "2026-08-17",
+    "cadence": "yearly",
+    "next_expected": "2026-08 (FY2028 proposed rule ~April 2027, final ~first week of August 2027)",
+    "vintage_label": "CMS FY2027 Hospice Wage Index final rule (CMS-1851-F), published August 2026",
+    "rules": [
+      "APPEND new fiscal years. Never overwrite an existing year: overwriting breaks the date logic and puts unreleased rates in front of someone budgeting for the current year.",
+      "Rates are national and unadjusted. Apply the CBSA wage index for a specific agency.",
+      "Never take figures from the CMS-1851-P page. Those are proposed-rule values and were superseded: the proposed FY2027 update was 2.4% and the proposed cap $36,210.11.",
+      "SIA is not a separate rate. It is paid at the CHC hourly rate in 15-minute units, so one unit = chc_hourly / 4."
+    ],
+    "verification": "Rates hand-transcribed from the Federal Register on 2026-08-17; no PDF of the rule is held locally. Every other figure in this project is machine-verified against a source file. If a rate is disputed, re-check here first."
+  },
+
+  "years": [
+    {
+      "fy": 2026,
+      "effective": "2025-10-01",
+      "expires": "2026-09-30",
+      "rhc_days_1_60": 230.83,
+      "rhc_days_61_plus": 181.94,
+      "chc_full_24h": 1674.29,
+      "chc_hourly": 69.76,
+      "sia_per_15min_unit": 17.44,
+      "inpatient_respite": 532.48,
+      "general_inpatient": 1199.86,
+      "aggregate_cap": 35361.44,
+      "payment_update_pct": null,
+      "notes": "Prior-year column of CMS-1851-F Tables 1-2. payment_update_pct is null because FY2026's update percentage was not verified against its own rule (CMS-1835-F). chc_hourly = 1674.29 / 24 = 69.7621, rounded to 69.76; a component-sum construction ($52.48 wage-subject + $17.31 non-wage) gives $69.79, so the SIA unit is quotable as either $17.44 or $17.45. The one-cent difference is rounding and changes nothing."
+    },
+    {
+      "fy": 2027,
+      "effective": "2026-10-01",
+      "expires": "2027-09-30",
+      "rhc_days_1_60": 236.35,
+      "rhc_days_61_plus": 186.35,
+      "chc_full_24h": 1726.50,
+      "chc_hourly": 71.94,
+      "sia_per_15min_unit": 17.98,
+      "inpatient_respite": 545.98,
+      "general_inpatient": 1231.63,
+      "aggregate_cap": 36174.75,
+      "payment_update_pct": 2.3,
+      "notes": "chc_hourly of 71.94 is printed in the rule and equals 1726.50 / 24. sia_per_15min_unit = 71.94 / 4 = 17.985; the exact quotient 1726.50/96 is 17.984, so 17.98 is used. An earlier estimate of 17.85, derived as 17.45 x 1.023 before the rate table published, is wrong for every period and must not be reused."
+    }
+  ],
+
+  "non_compliant": {
+    "description": "Rates for hospices that fail HOPE quality reporting. The APU reduction is 4 percentage points, so FY2027's +2.3% update becomes -1.7%. CMS-1851-F Tables 3 and 4.",
+    "applies_to_single_fiscal_year_only": true,
+    "statutory_basis": "Reduction: SSA 1814(i)(5)(A)(i), raised from 2 to 4 points by CAA 2021 section 407(b). Non-cumulative: SSA 1814(i)(5)(B) - cited but not yet read against the statute; the HOPE Guidance Manual section 1.7.1 describes the APU as reduced 'for the corresponding FY'.",
+    "years": [
+      {
+        "fy": 2027,
+        "effective": "2026-10-01",
+        "expires": "2027-09-30",
+        "update_pct": -1.7,
+        "rhc_days_1_60": 227.11,
+        "rhc_days_61_plus": 179.06,
+        "chc_full_24h": 1658.99,
+        "chc_hourly": 69.12,
+        "inpatient_respite": 524.63,
+        "general_inpatient": 1183.47
+      }
+    ]
+  },
+
+  "reporting_cycle": {
+    "description": "HQRP runs on a two-year cycle. Records submitted during a calendar year are assessed the following year and affect payment two fiscal years out. Do not present the penalty as immediate.",
+    "threshold": "At least 90% of HOPE records submitted within 30 calendar days, measured across a calendar year",
+    "source": "HOPE Guidance Manual v1.02, sections 1.7 and 1.7.1",
+    "example": "Records submitted in CY2026 are assessed in CY2027 and change payment in FY2028, beginning 2027-10-01.",
+    "new_provider_exemption": "A provider whose CCN notification letter is dated on or after November 1 is not penalised for that reporting year."
+  }
+}
